@@ -1,0 +1,107 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    background-color: hsl(20, 50%, 98%);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.container {
+    display: flex;
+    gap: 20px;
+    justify-content: space-between;
+}
+
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(200px, 1fr));
+    width: 70%;
+    padding: 20px;
+    margin-top: 50px;
+    gap: 5px;
+}
+
+h2{
+    margin-bottom: 15px;
+    padding: 20px;
+}
+
+.cart h2 {
+    margin-bottom: 15px;
+    padding: 20px;
+    margin-top: 50px;
+}
+
+.cart {
+    display: flex;
+    flex-direction: column;
+    width: 25%;
+}
+
+.card-desert {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.card-desert button{
+    width: 100px;
+    height: 30px;
+    background-color: hsl(12, 20%, 44%);
+    border-radius: 5px;
+    border: none;
+    outline: none;
+    margin-bottom: 5px;
+    cursor: pointer;
+    color: white;
+
+}
+.card-desert button:hover {
+    background-color: hsl(14, 25%, 72%);
+}
+
+.cart-value {
+    display: flex;
+    flex-direction: column;
+    background-color: hsl(12, 20%, 44%);
+    color: white;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    padding: 10px;
+    justify-content: center;
+    align-items: center;
+
+}
+.cart-value button {
+    width: 50%;
+    border-radius: 5px;
+    border: none;
+    outline: none;
+    margin-bottom: 5px;
+    font-size: 20px;
+    margin-top: 10px;
+
+
+}
+
+.number {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    height: 50px;
+    width: 100%;
+    text-align: center;
+    padding: 10px;
+    border-radius: 20px;
+    background-color: hsl(12, 20%, 44%);
+    color: white;
+    
+}
+
+
