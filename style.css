@@ -5,6 +5,7 @@
 }
 body{
     background-color: hsl(20, 50%, 98%);
+    color: hsl(14, 65%, 9%);
     font-family: Arial, Helvetica, sans-serif;
 }
 
@@ -13,11 +14,18 @@ body{
     gap: 20px;
     justify-content: space-between;
 }
+h2,h3{
+    font-weight: 700;
+}
+
+p, small{
+    font-weight: 400;
+}
 
 
 .products {
     display: grid;
-    grid-template-columns: repeat(3, minmax(200px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     width: 70%;
     padding: 20px;
     margin-top: 50px;
@@ -36,63 +44,109 @@ h2{
 }
 
 .cart {
-    display: flex;
-    flex-direction: column;
-    width: 25%;
+    position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 320px;
+  max-height: 80vh;
+  background-color: hsl(13, 31%, 94%); /* Rose 100 */
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  overflow-y: auto;
 }
 
 .card-desert {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    margin-bottom: 10px;
+     background-color: hsl(13, 31%, 94%); 
+  border-radius: 12px;
+  padding: 15px;
+  text-align: center;
+  transition: transform 0.2s;
+}
+.card-desert:hover {
+  transform: translateY(-5px);
+}
+.card-desert img {
+  width: 100%;
+  border-radius: 12px;
+}
+
+.card-desert h3 {
+  font-size: 16px;
+  margin: 10px 0 5px;
+}
+
+.card-desert p {
+  font-size: 14px;
+  color: hsl(14, 25%, 72%); /* Rose 300 */
+  margin-bottom: 5px;
+}
+
+.card-desert small {
+  font-size: 14px;
+  color: hsl(12, 20%, 44%); /* Rose 500 */
 }
 
 .card-desert button{
-    width: 100px;
-    height: 30px;
-    background-color: hsl(12, 20%, 44%);
-    border-radius: 5px;
-    border: none;
-    outline: none;
-    margin-bottom: 5px;
-    cursor: pointer;
-    color: white;
+     margin-top: 10px;
+  padding: 8px 12px;
+  background-color: hsl(159, 69%, 38%); /* Green */
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.2s;
 
 }
 .card-desert button:hover {
-    background-color: hsl(14, 25%, 72%);
+    background-color: hsl(159, 69%, 30%);
 }
 
 .cart-value {
-    display: flex;
-    flex-direction: column;
-    background-color: hsl(12, 20%, 44%);
-    color: white;
-    margin-bottom: 10px;
-    border-radius: 10px;
-    padding: 10px;
-    justify-content: center;
-    align-items: center;
+    background-color: hsl(14, 25%, 72%);
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 10px;
+  color: hsl(14, 65%, 9%); 
+  margin-top: 20px;
 
 }
+
+.cart-value p,
+.cart-value small {
+  margin: 5px 0;
+  font-size: 14px;
+}
 .cart-value button {
-    width: 50%;
-    border-radius: 5px;
-    border: none;
-    outline: none;
-    margin-bottom: 5px;
-    font-size: 20px;
-    margin-top: 10px;
+    margin-right: 5px;
+  padding: 5px 8px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #fff;
 
 
+}
+
+.increase, .decrease {
+  background-color: hsl(159, 69%, 38%);
+}
+
+.remove {
+  background-color: hsl(14, 86%, 42%); 
+}
+
+.number {
+  
+  margin-top: 10px;
 }
 
 .number {
     font-size: 20px;
-    font-weight: bold;
-    margin-bottom: 10px;
+    font-weight: 700;
+    margin-bottom: 20px;
     border: 1px solid #ccc;
     height: 50px;
     width: 100%;
@@ -104,4 +158,100 @@ h2{
     
 }
 
+
+.confirm {
+    display: block;
+  width: 100%;
+  padding: 10px 0;
+  margin-top: 10px;
+  background-color: hsl(159, 69%, 38%); /* Green */
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.confirm:hover {
+  background-color: hsl(159, 69%, 30%);
+}
+
+.modal {
+  position: fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 1000;
+}
+.modal.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-content {
+  background-color: hsl(20, 50%, 98%); /* Rose 50 */
+  padding: 20px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 400px;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+.modal-content h3 {
+  text-align: center;
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.modal-content .order-details p {
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+.ok-btn, .cancel-btn {
+  padding: 8px 12px;
+  margin-right: 10px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #fff;
+}
+
+.ok-btn {
+  background-color: hsl(159, 69%, 38%);
+  
+}
+
+.cancel-btn {
+  background-color: hsl(14, 86%, 42%);
+  
+}
+
+
+
+@media (max-width: 768px) {
+    .container{
+        display: flex;
+        flex-direction: column;
+    }
+  .cart {
+    position: relative; /* بدل fixed */
+    width: 90%; /* أصغر شويه */
+    margin: 20px auto 40px auto; /* مسافة من فوق وتحت */
+    max-height: none; /* يقدر يتمدد حسب المحتوى */
+  }
+
+  .confirm {
+    width: 100%;
+  }
+}
 
