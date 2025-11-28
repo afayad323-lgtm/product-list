@@ -34,8 +34,7 @@ and confirm orders via a modal. The project stores the cart data in **LocalStora
 3. Open `index.html` in a browser.
 4. Products will be loaded automatically.
 
-## Live Link
-https://afayad323-lgtm.github.io/product-list/
+
 
 ## File Structure
 
